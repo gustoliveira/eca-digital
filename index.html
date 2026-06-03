@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ECA Digital: orientações, simuladores e canais de denúncia para proteção de crianças e adolescentes no ambiente online.">
+  <title>ECA Digital | Proteção online para crianças e adolescentes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cabeçalho fixo: mantém as principais âncoras sempre acessíveis. -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Ir para o início">
+        <span class="brand__mark">ECA</span>
+        <span class="brand__text">Digital</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu</span>
+        <span class="nav__bar"></span>
+        <span class="nav__bar"></span>
+        <span class="nav__bar"></span>
+      </button>
+
+      <ul class="nav__links" id="menu-principal">
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#risco">Risco</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a class="nav__cta" href="#denuncia">Denunciar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: primeira dobra com imagem real, mensagem principal e chamadas de ação. -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__overlay"></div>
+      <div class="hero__content container">
+        <p class="eyebrow">Proteção, orientação e cuidado no ambiente digital</p>
+        <h1 id="hero-titulo">ECA Digital</h1>
+        <p class="hero__lead">
+          Uma landing page institucional para apoiar famílias, escolas e comunidades na identificação de riscos online envolvendo crianças e adolescentes.
+        </p>
+        <div class="hero__actions" aria-label="Ações principais">
+          <a class="button button--primary" href="#simulador">Iniciar orientação</a>
+          <a class="button button--secondary" href="#denuncia">Ver canais de denúncia</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulador: formulário simples que o JavaScript transforma em orientação por faixa etária. -->
+    <section class="section section--light" id="simulador" aria-labelledby="simulador-titulo">
+      <div class="container section__grid">
+        <div class="section__intro">
+          <p class="eyebrow">Ferramenta interativa</p>
+          <h2 id="simulador-titulo">Simulador de Idade Digital</h2>
+          <p>
+            Informe a idade para receber uma orientação inicial sobre mediação, privacidade e autonomia digital.
+          </p>
+        </div>
+
+        <article class="tool-card" aria-label="Simulador de recomendações por idade">
+          <form class="age-form" id="form-idade" novalidate>
+            <label for="idade">Idade da criança ou adolescente</label>
+            <div class="input-row">
+              <input id="idade" name="idade" type="number" min="0" max="17" placeholder="Ex.: 12" required>
+              <button class="button button--primary" type="submit">Simular</button>
+            </div>
+            <p class="form-hint">Use uma idade entre 0 e 17 anos.</p>
+          </form>
+
+          <div class="result-box" id="resultado-idade" aria-live="polite">
+            <span class="result-box__label">Resultado</span>
+            <h3>Preencha a idade para começar.</h3>
+            <p>A recomendação aparecerá aqui com orientações práticas para o uso seguro da tecnologia.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Termômetro: perguntas ponderadas para classificar risco baixo, moderado ou grave. -->
+    <section class="section" id="risco" aria-labelledby="risco-titulo">
+      <div class="container section__grid">
+        <div class="section__intro">
+          <p class="eyebrow">Triagem rápida</p>
+          <h2 id="risco-titulo">Termômetro de Risco</h2>
+          <p>
+            Marque sinais observados no ambiente digital. A ferramenta não substitui atendimento especializado, mas ajuda a priorizar próximos passos.
+          </p>
+        </div>
+
+        <article class="tool-card" aria-label="Termômetro de risco digital">
+          <form class="risk-form" id="form-risco">
+            <fieldset>
+              <legend>Sinais de atenção</legend>
+
+              <label class="check-item">
+                <input type="checkbox" name="risco" value="1">
+                <span>Recebeu mensagens insistentes de desconhecidos.</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" name="risco" value="2">
+                <span>Compartilhou dados pessoais, fotos ou localização.</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" name="risco" value="3">
+                <span>Sofreu ameaça, chantagem, humilhação ou exposição online.</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" name="risco" value="3">
+                <span>Foi orientado a apagar conversas ou manter segredo.</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" name="risco" value="4">
+                <span>Existe pedido de encontro, conteúdo íntimo ou pagamento.</span>
+              </label>
+            </fieldset>
+
+            <div class="risk-actions">
+              <button class="button button--primary" type="submit">Calcular risco</button>
+              <button class="button button--ghost" id="limpar-risco" type="button">Limpar</button>
+            </div>
+          </form>
+
+          <div class="risk-meter" aria-live="polite">
+            <div class="risk-meter__track" aria-hidden="true">
+              <span class="risk-meter__fill" id="barra-risco"></span>
+            </div>
+            <div class="result-box result-box--compact" id="resultado-risco">
+              <span class="result-box__label">Nível atual</span>
+              <h3>Sem avaliação</h3>
+              <p>Selecione os sinais percebidos e calcule o nível de risco.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Acordeão: organiza dúvidas comuns sem alongar demais a página em celulares. -->
+    <section class="section section--light" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="container">
+        <div class="section__intro section__intro--center">
+          <p class="eyebrow">Dúvidas comuns</p>
+          <h2 id="duvidas-titulo">Perguntas frequentes</h2>
+          <p>Respostas objetivas para orientar uma primeira conversa em casa, na escola ou em serviços de apoio.</p>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <article class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false">
+              O que é o ECA Digital?
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="accordion__panel" hidden>
+              <p>É um espaço educativo inspirado na proteção integral prevista pelo Estatuto da Criança e do Adolescente, aplicado aos desafios do ambiente online.</p>
+            </div>
+          </article>
+
+          <article class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false">
+              Quando uma situação online vira urgência?
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="accordion__panel" hidden>
+              <p>Quando há ameaça, chantagem, exploração, exposição íntima, pedido de encontro, risco físico ou sofrimento intenso. Nesses casos, preserve evidências e acione canais oficiais.</p>
+            </div>
+          </article>
+
+          <article class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false">
+              Como preservar evidências digitais?
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="accordion__panel" hidden>
+              <p>Guarde links, nomes de usuário, datas, horários, capturas de tela e conversas. Evite alterar ou apagar mensagens antes de buscar orientação.</p>
+            </div>
+          </article>
+
+          <article class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false">
+              O que famílias e escolas podem fazer?
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="accordion__panel" hidden>
+              <p>Manter diálogo aberto, combinar regras proporcionais à idade, revisar privacidade, acompanhar sinais de sofrimento e procurar ajuda quando houver risco.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé em destaque: concentra canais oficiais e ações urgentes. -->
+  <footer class="footer" id="denuncia" aria-labelledby="denuncia-titulo">
+    <div class="container footer__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">Rodapé em destaque</p>
+        <h2 id="denuncia-titulo">Canais de Denúncia</h2>
+        <p>
+          Em situações de risco, procure canais oficiais. Em emergência imediata, acione a segurança pública.
+        </p>
+      </div>
+
+      <div class="report-list" aria-label="Lista de canais de denúncia">
+        <a class="report-card" href="tel:100">
+          <strong>Disque 100</strong>
+          <span>Direitos Humanos</span>
+        </a>
+        <a class="report-card report-card--danger" href="tel:190">
+          <strong>190</strong>
+          <span>Emergência policial</span>
+        </a>
+        <a class="report-card" href="https://www.safernet.org.br/" target="_blank" rel="noopener noreferrer">
+          <strong>SaferNet Brasil</strong>
+          <span>Denúncias online</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
